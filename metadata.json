@@ -1,0 +1,6 @@
+{
+  "name": "AlumniCollab",
+  "description": "Full-stack real-time alumni collaboration and mentorship platform connecting students, alumni, teachers, and university administrators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
