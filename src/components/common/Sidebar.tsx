@@ -11,7 +11,6 @@ import {
   User as UserIcon, 
   Settings, 
   LogOut, 
-  GraduationCap,
   ChevronLeft,
   ChevronRight,
   X
@@ -19,6 +18,8 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useSocket } from '../../context/SocketContext';
 import { UserRole } from '../../types';
+import { AlumniCollabLogo } from './AlumniCollabLogo';
+import { UserAvatar } from './UserAvatar';
 
 interface SidebarProps {
   currentView: string;
@@ -89,18 +90,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
           onClick={() => onNavigate('dashboard')} 
           className="flex items-center gap-2.5 cursor-pointer overflow-hidden group"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-700 flex-shrink-0 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-            <GraduationCap className="w-5 h-5" />
-          </div>
-          {!collapsed && (
-            <div className="flex flex-col truncate">
-              <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white truncate">
-                Alumni<span className="text-indigo-600 dark:text-indigo-400">Collab</span>
-              </span>
-              <span className="text-[9px] uppercase font-semibold tracking-wider text-slate-400">
-                Collaboration Hub
-              </span>
-            </div>
+          {collapsed ? (
+            <AlumniCollabLogo size="sm" variant="icon" />
+          ) : (
+            <AlumniCollabLogo size="sm" showText={true} />
           )}
         </div>
 
@@ -116,16 +109,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* User Card */}
       {!collapsed ? (
         <div className="p-3 m-3 rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800 flex items-center gap-3">
-          <div className="relative flex-shrink-0">
-            <img
-              src={user?.profile?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&h=300&fit=crop'}
-              alt={user?.name}
-              className="w-10 h-10 rounded-full object-cover border border-white dark:border-slate-700 shadow-xs"
-            />
-            {isConnected && (
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900"></span>
-            )}
-          </div>
+          <UserAvatar
+            src={user?.profile?.avatar}
+            name={user?.name}
+            role={user?.role}
+            size="md"
+            isOnline={isConnected}
+          />
           <div className="flex-1 min-w-0">
             <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
               {user?.name || 'Guest User'}
@@ -137,16 +127,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
       ) : (
         <div className="p-3 flex justify-center">
-          <div className="relative">
-            <img
-              src={user?.profile?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&h=300&fit=crop'}
-              alt=""
-              className="w-8 h-8 rounded-full object-cover border border-white dark:border-slate-700 shadow-xs"
-            />
-            {isConnected && (
-              <span className="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900"></span>
-            )}
-          </div>
+          <UserAvatar
+            src={user?.profile?.avatar}
+            name={user?.name}
+            role={user?.role}
+            size="sm"
+            isOnline={isConnected}
+          />
         </div>
       )}
 

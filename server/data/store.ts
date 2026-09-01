@@ -17,7 +17,6 @@ import {
   initialPosts, 
   initialNotifications 
 } from './seedData.js';
-import { getUniquePortraitForUser } from './avatarHelper.js';
 
 class DataStore {
   private users: Map<string, User> = new Map();
@@ -138,7 +137,7 @@ class DataStore {
     const currentProfile = user.profile || {
       userId,
       department: 'Computer Science',
-      avatar: getUniquePortraitForUser(user.name, user.role, userId),
+      avatar: '',
       bio: '',
       skills: [],
       availableForMentorship: false,

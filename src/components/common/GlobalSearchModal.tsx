@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Search, X, Users, Calendar, Megaphone, MessageSquare, ArrowRight, Sparkles, Building2, BookOpen } from 'lucide-react';
 import { api } from '../../services/api';
 import { SearchResults, User, EventItem, AnnouncementItem, DiscussionPostItem } from '../../types';
+import { UserAvatar } from './UserAvatar';
 
 interface GlobalSearchModalProps {
   isOpen: boolean;
@@ -139,10 +140,12 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                         className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition text-left group"
                       >
                         <div className="flex items-center gap-3">
-                          <img
+                          <UserAvatar
                             src={person.profile?.avatar}
-                            alt={person.name}
-                            className="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-slate-700"
+                            name={person.name}
+                            role={person.role}
+                            size="sm"
+                            shape="circle"
                           />
                           <div>
                             <p className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
@@ -187,10 +190,12 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                         className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/60 transition text-left group"
                       >
                         <div className="flex items-center gap-3">
-                          <img
+                          <UserAvatar
                             src={student.profile?.avatar}
-                            alt={student.name}
-                            className="w-9 h-9 rounded-full object-cover border border-slate-200 dark:border-slate-700"
+                            name={student.name}
+                            role={student.role}
+                            size="sm"
+                            shape="circle"
                           />
                           <div>
                             <p className="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">

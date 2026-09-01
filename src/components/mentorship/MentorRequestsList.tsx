@@ -13,7 +13,7 @@ import {
   User as UserIcon,
   Check
 } from 'lucide-react';
-import { getPersonAvatar } from '../../utils/avatarUtils';
+import { UserAvatar } from '../common/UserAvatar';
 
 interface MentorRequestsListProps {
   requests: MentorshipRequestItem[];
@@ -105,10 +105,12 @@ export const MentorRequestsList: React.FC<MentorRequestsListProps> = ({
             {/* Top Bar: Other Person Info & Status Badge */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-3">
-                <img
-                  src={getPersonAvatar(otherPerson?.profile?.avatar, otherPerson?.name, otherPerson?.role, otherPerson?.id)}
-                  alt={otherPerson?.name}
-                  className="w-11 h-11 rounded-full object-cover border border-slate-200 dark:border-slate-700"
+                <UserAvatar
+                  src={otherPerson?.profile?.avatar}
+                  name={otherPerson?.name}
+                  role={otherPerson?.role}
+                  size="md"
+                  shape="circle"
                 />
                 <div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">

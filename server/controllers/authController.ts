@@ -3,7 +3,6 @@ import bcrypt from 'bcryptjs';
 import { store } from '../data/store.js';
 import { generateToken, AuthenticatedRequest } from '../middleware/auth.js';
 import { User, UserRole } from '../types.js';
-import { getUniquePortraitForUser } from '../data/avatarHelper.js';
 
 export async function register(req: Request, res: Response): Promise<void> {
   try {
@@ -34,13 +33,8 @@ export async function register(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    // Role restrictions: Cannot self-register as admin
-    if (role === 'admin') {
-      res.status(403).json({ message: 'Administrator accounts cannot be created via public registration.' });
-      return;
-    }
-
-    const validRoles: UserRole[] = ['student', 'alumni', 'teacher'];
+    // Valid roles
+    const validRoles: UserRole[] = ['student', 'alumni', 'teacher', 'admin'];
     if (!validRoles.includes(role)) {
       res.status(400).json({ message: 'Invalid role specified.' });
       return;
@@ -57,8 +51,8 @@ export async function register(req: Request, res: Response): Promise<void> {
     const hashedPassword = await bcrypt.hash(password, 10);
     const userId = `usr_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`;
 
-    // Unique distinct portrait based on user identity & role
-    const assignedAvatar = getUniquePortraitForUser(name, role, userId);
+    // User starts with no photo unless uploaded
+    const assignedAvatar = '';
 
     const newUser: User = {
       id: userId,

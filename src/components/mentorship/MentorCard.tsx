@@ -3,7 +3,7 @@ import { Sparkles, Briefcase, MapPin, CheckCircle2, MessageSquare, Linkedin, Glo
 import { User } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 import { useSocket } from '../../context/SocketContext';
-import { getPersonAvatar } from '../../utils/avatarUtils';
+import { UserAvatar } from '../common/UserAvatar';
 
 interface MentorCardProps {
   mentor: User;
@@ -29,19 +29,15 @@ export const MentorCard: React.FC<MentorCardProps> = ({
         {/* Header: Avatar, Name, Online Dot, Company */}
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="flex items-center gap-3.5">
-            <div className="relative">
-              <img
-                src={getPersonAvatar(profile?.avatar, mentor.name, mentor.role, mentor.id)}
-                alt={mentor.name}
-                className="w-14 h-14 rounded-2xl object-cover ring-2 ring-indigo-500/20 shadow-sm"
-              />
-              {isOnline && (
-                <span
-                  title="Online now"
-                  className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900"
-                />
-              )}
-            </div>
+            <UserAvatar
+              src={profile?.avatar}
+              name={mentor.name}
+              role={mentor.role}
+              size="lg"
+              shape="rounded"
+              isOnline={isOnline}
+              className="shadow-sm"
+            />
 
             <div>
               <div className="flex items-center gap-1.5">

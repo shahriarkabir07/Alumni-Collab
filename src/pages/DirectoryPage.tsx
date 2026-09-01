@@ -16,7 +16,7 @@ import { User } from '../types';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
-import { getPersonAvatar } from '../utils/avatarUtils';
+import { UserAvatar } from '../components/common/UserAvatar';
 
 interface DirectoryPageProps {
   onSelectUser: (user: User) => void;
@@ -222,17 +222,14 @@ export const DirectoryPage: React.FC<DirectoryPageProps> = ({
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-4">
                     <div className="relative">
-                      <img
-                        src={getPersonAvatar(u.profile?.avatar, u.name, u.role, u.id)}
-                        alt={u.name}
-                        className="w-14 h-14 rounded-2xl object-cover ring-2 ring-indigo-500/20"
+                      <UserAvatar
+                        src={u.profile?.avatar}
+                        name={u.name}
+                        role={u.role}
+                        size="lg"
+                        shape="rounded"
+                        isOnline={isOnline}
                       />
-                      {isOnline && (
-                        <span
-                          title="Online now"
-                          className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900"
-                        />
-                      )}
                     </div>
 
                     <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
@@ -324,14 +321,14 @@ export const DirectoryPage: React.FC<DirectoryPageProps> = ({
               >
                 <div className="flex items-center gap-4">
                   <div className="relative">
-                    <img
-                      src={getPersonAvatar(u.profile?.avatar, u.name, u.role, u.id)}
-                      alt={u.name}
-                      className="w-12 h-12 rounded-2xl object-cover"
+                    <UserAvatar
+                      src={u.profile?.avatar}
+                      name={u.name}
+                      role={u.role}
+                      size="lg"
+                      shape="rounded"
+                      isOnline={isOnline}
                     />
-                    {isOnline && (
-                      <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900" />
-                    )}
                   </div>
                   <div>
                     <div className="flex items-center gap-2">

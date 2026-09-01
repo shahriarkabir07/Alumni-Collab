@@ -4,6 +4,7 @@ import { User } from '../../types';
 import { api } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import { Sparkles, Briefcase, GraduationCap, Send } from 'lucide-react';
+import { UserAvatar } from '../common/UserAvatar';
 
 interface MentorshipRequestModalProps {
   isOpen: boolean;
@@ -65,10 +66,12 @@ export const MentorshipRequestModal: React.FC<MentorshipRequestModalProps> = ({
       <div className="space-y-4">
         {/* Mentor Preview Mini Card */}
         <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3.5">
-          <img
-            src={mentor.profile?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&h=300&fit=crop'}
-            alt={mentor.name}
-            className="w-12 h-12 rounded-xl object-cover"
+          <UserAvatar
+            src={mentor.profile?.avatar}
+            name={mentor.name}
+            role={mentor.role}
+            size="lg"
+            shape="rounded"
           />
           <div>
             <h4 className="text-sm font-bold text-slate-900 dark:text-white">{mentor.name}</h4>

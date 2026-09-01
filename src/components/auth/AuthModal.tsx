@@ -129,43 +129,39 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </button>
         </div>
 
-        {/* Demo Fast Login Bar */}
+        {/* Quick Role Sign-In Bar: Strictly (Student, Alumni, Faculty, Admin) */}
         <div className="p-3.5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 space-y-2">
           <span className="text-[10px] uppercase font-bold tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
-            <Sparkles className="w-3 h-3" /> Quick Demo 1-Click Sign-In
+            <Sparkles className="w-3 h-3" /> 1-Click Role Sign-In
           </span>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
             <button
               type="button"
               onClick={() => handleDemoLogin('student@university.edu')}
-              className="px-2 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-50 transition text-center truncate"
-              title="Kabir Ahmed (DIU CSE Student)"
+              className="px-2 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-50 dark:hover:bg-slate-800 transition text-center"
             >
-              🎓 Student (Kabir)
+              🎓 Student
             </button>
             <button
               type="button"
               onClick={() => handleDemoLogin('alumni@university.edu')}
-              className="px-2 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 hover:bg-purple-50 transition text-center truncate"
-              title="Tanvir Hasan (Lead Architect @ bKash)"
+              className="px-2 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 hover:bg-purple-50 dark:hover:bg-slate-800 transition text-center"
             >
-              💼 Alumni (bKash)
+              💼 Alumni
             </button>
             <button
               type="button"
               onClick={() => handleDemoLogin('teacher@university.edu')}
-              className="px-2 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-50 transition text-center truncate"
-              title="Prof. Dr. Touhid Bhuiyan (Head, SWE)"
+              className="px-2 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-50 dark:hover:bg-slate-800 transition text-center"
             >
-              📚 Prof. Touhid
+              📚 Faculty
             </button>
             <button
               type="button"
               onClick={() => handleDemoLogin('admin@university.edu')}
-              className="px-2 py-1.5 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-50 transition text-center truncate"
-              title="Prof. Dr. Syed Akhter Hossain (Dean, FSIT)"
+              className="px-2 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 hover:bg-rose-50 dark:hover:bg-slate-800 transition text-center"
             >
-              🛡️ Dean (Admin)
+              🛡️ Admin
             </button>
           </div>
         </div>
@@ -188,38 +184,49 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Role *
-                  </label>
-                  <select
-                    value={role}
-                    onChange={e => setRole(e.target.value as UserRole)}
-                    className="w-full px-3.5 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  >
-                    <option value="student">Student</option>
-                    <option value="alumni">Alumni</option>
-                    <option value="teacher">Faculty / Teacher</option>
-                  </select>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                  Select Role *
+                </label>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                  {[
+                    { id: 'student', label: 'Student', icon: '🎓' },
+                    { id: 'alumni', label: 'Alumni', icon: '💼' },
+                    { id: 'teacher', label: 'Faculty', icon: '📚' },
+                    { id: 'admin', label: 'Admin', icon: '🛡️' },
+                  ].map(r => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      onClick={() => setRole(r.id as UserRole)}
+                      className={`py-2 px-2 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 ${
+                        role === r.id
+                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+                          : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700'
+                      }`}
+                    >
+                      <span>{r.icon}</span>
+                      <span>{r.label}</span>
+                    </button>
+                  ))}
                 </div>
+              </div>
 
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Department
-                  </label>
-                  <select
-                    value={department}
-                    onChange={e => setDepartment(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  >
-                    <option value="Computer Science">Computer Science</option>
-                    <option value="Data Science & AI">Data Science & AI</option>
-                    <option value="Electrical Engineering">Electrical Engineering</option>
-                    <option value="Mechanical Engineering">Mechanical Engineering</option>
-                    <option value="Business Administration">Business Administration</option>
-                  </select>
-                </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  Department
+                </label>
+                <select
+                  value={department}
+                  onChange={e => setDepartment(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl text-xs border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Data Science & AI">Data Science & AI</option>
+                  <option value="Electrical Engineering">Electrical Engineering</option>
+                  <option value="Mechanical Engineering">Mechanical Engineering</option>
+                  <option value="Business Administration">Business Administration</option>
+                </select>
               </div>
             </>
           )}

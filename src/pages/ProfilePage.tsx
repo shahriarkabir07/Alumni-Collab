@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { EditProfileModal } from '../components/profile/EditProfileModal';
-import { getPersonAvatar } from '../utils/avatarUtils';
+import { UserAvatar } from '../components/common/UserAvatar';
 
 export const ProfilePage: React.FC = () => {
   const { user, refreshUser } = useAuth();
@@ -49,10 +49,13 @@ export const ProfilePage: React.FC = () => {
         {/* Profile Identity Bar */}
         <div className="px-6 sm:px-8 pb-8 pt-0 -mt-16 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-end gap-5">
-            <img
-              src={getPersonAvatar(profile?.avatar, user.name, user.role, user.id)}
-              alt={user.name}
-              className="w-28 h-28 rounded-3xl object-cover ring-4 ring-white dark:ring-slate-900 shadow-xl"
+            <UserAvatar
+              src={profile?.avatar}
+              name={user.name}
+              role={user.role}
+              size="3xl"
+              shape="rounded"
+              className="ring-4 ring-white dark:ring-slate-900 shadow-xl"
             />
             <div className="space-y-1">
               <div className="flex items-center gap-2.5">

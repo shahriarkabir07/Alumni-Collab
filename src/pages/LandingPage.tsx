@@ -1,9 +1,8 @@
 import React from 'react';
 import { HeroSection } from '../components/landing/HeroSection';
 import { StatsSection } from '../components/landing/StatsSection';
-import { FacultyAlumniShowcase } from '../components/landing/FacultyAlumniShowcase';
 import { FeaturesSection } from '../components/landing/FeaturesSection';
-import { HowItWorksSection } from '../components/landing/HowItWorksSection';
+import { FacultyAlumniShowcase } from '../components/landing/FacultyAlumniShowcase';
 import { EventsPreviewSection } from '../components/landing/EventsPreviewSection';
 import { TestimonialsSection } from '../components/landing/TestimonialsSection';
 import { CTASection } from '../components/landing/CTASection';
@@ -16,12 +15,11 @@ interface LandingPageProps {
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, onSelectEvent }) => {
   return (
-    <div className="w-full">
+    <div className="w-full space-y-0">
       <HeroSection onNavigate={onNavigate} />
       <StatsSection />
-      <FacultyAlumniShowcase onNavigate={onNavigate} />
       <FeaturesSection onNavigate={onNavigate} />
-      <HowItWorksSection />
+      <FacultyAlumniShowcase onNavigate={onNavigate} />
       <EventsPreviewSection onNavigate={onNavigate} onSelectEvent={onSelectEvent} />
       <TestimonialsSection />
       <CTASection onNavigate={onNavigate} />

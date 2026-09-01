@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  GraduationCap, 
   Sun, 
   Moon, 
   Menu, 
@@ -14,6 +13,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useSocket } from '../../context/SocketContext';
+import { AlumniCollabLogo } from './AlumniCollabLogo';
 
 interface NavbarProps {
   onNavigate: (view: string) => void;
@@ -76,25 +76,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, currentView, onOpenA
             onClick={() => onNavigate(user ? 'dashboard' : 'landing')}
             className="flex items-center gap-2.5 cursor-pointer group"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-700 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-              <GraduationCap className="w-6 h-6" />
-            </div>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5">
-                <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
-                  Alumni<span className="text-indigo-600 dark:text-indigo-400">Collab</span>
-                </span>
-                {isConnected && (
-                  <span className="flex h-2 w-2 relative" title="Real-time network connected">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                  </span>
-                )}
-              </div>
-              <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-400 dark:text-slate-400">
-                University Network
+            <AlumniCollabLogo size="md" />
+            {isConnected && (
+              <span className="flex h-2 w-2 relative ml-0.5" title="Real-time network connected">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-            </div>
+            )}
           </div>
 
           {/* Desktop Navigation Links */}

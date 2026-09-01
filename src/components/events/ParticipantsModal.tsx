@@ -3,6 +3,7 @@ import { Modal } from '../common/Modal';
 import { EventItem, User } from '../../types';
 import { api } from '../../services/api';
 import { Users, Mail, GraduationCap, Briefcase } from 'lucide-react';
+import { UserAvatar } from '../common/UserAvatar';
 
 interface ParticipantsModalProps {
   isOpen: boolean;
@@ -58,10 +59,12 @@ export const ParticipantsModal: React.FC<ParticipantsModalProps> = ({
               className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60"
             >
               <div className="flex items-center gap-3">
-                <img
-                  src={p.profile?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&h=300&fit=crop'}
-                  alt={p.name}
-                  className="w-10 h-10 rounded-full object-cover border border-slate-200 dark:border-slate-700"
+                <UserAvatar
+                  src={p.profile?.avatar}
+                  name={p.name}
+                  role={p.role}
+                  size="md"
+                  shape="circle"
                 />
                 <div>
                   <h4 className="text-xs font-bold text-slate-900 dark:text-white">{p.name}</h4>

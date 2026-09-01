@@ -28,6 +28,7 @@ import {
   User
 } from '../types';
 import { EventCard } from '../components/events/EventCard';
+import { UserAvatar } from '../components/common/UserAvatar';
 import { DiscussionCard } from '../components/discussions/DiscussionCard';
 import { AnnouncementCard } from '../components/announcements/AnnouncementCard';
 
@@ -229,10 +230,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                     className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs hover:shadow-md transition space-y-3"
                   >
                     <div className="flex items-center gap-3">
-                      <img
-                        src={mentor.profile?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&h=300&fit=crop'}
-                        alt={mentor.name}
-                        className="w-12 h-12 rounded-2xl object-cover ring-2 ring-indigo-500/20"
+                      <UserAvatar
+                        src={mentor.profile?.avatar}
+                        name={mentor.name}
+                        role={mentor.role}
+                        size="lg"
+                        shape="rounded"
                       />
                       <div className="flex-1 min-w-0">
                         <h4
@@ -305,10 +308,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                       className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shadow-xs"
                     >
                       <div className="flex items-center gap-3">
-                        <img
-                          src={req.student?.profile?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&h=300&fit=crop'}
-                          alt=""
-                          className="w-10 h-10 rounded-full object-cover"
+                        <UserAvatar
+                          src={req.student?.profile?.avatar}
+                          name={req.student?.name}
+                          role={req.student?.role}
+                          size="md"
+                          shape="circle"
                         />
                         <div>
                           <h4 className="text-xs font-bold text-slate-900 dark:text-white">{req.student?.name}</h4>

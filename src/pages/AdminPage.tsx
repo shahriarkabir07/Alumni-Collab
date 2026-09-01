@@ -17,6 +17,7 @@ import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { CountUp } from '../components/common/CountUp';
+import { UserAvatar } from '../components/common/UserAvatar';
 
 export const AdminPage: React.FC = () => {
   const { user } = useAuth();
@@ -189,7 +190,7 @@ export const AdminPage: React.FC = () => {
               <option value="all">All Roles</option>
               <option value="student">Student</option>
               <option value="alumni">Alumni</option>
-              <option value="teacher">Teacher</option>
+              <option value="teacher">Faculty</option>
               <option value="admin">Admin</option>
             </select>
           </div>
@@ -214,10 +215,12 @@ export const AdminPage: React.FC = () => {
                   <tr key={u.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition">
                     <td className="py-3 px-3">
                       <div className="flex items-center gap-3">
-                        <img
-                          src={u.profile?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&h=300&fit=crop'}
-                          alt=""
-                          className="w-9 h-9 rounded-xl object-cover"
+                        <UserAvatar
+                          src={u.profile?.avatar}
+                          name={u.name}
+                          role={u.role}
+                          size="sm"
+                          shape="rounded"
                         />
                         <div>
                           <p className="font-bold text-slate-900 dark:text-white">{u.name}</p>
@@ -244,7 +247,7 @@ export const AdminPage: React.FC = () => {
                       >
                         <option value="student">Student</option>
                         <option value="alumni">Alumni</option>
-                        <option value="teacher">Teacher</option>
+                        <option value="teacher">Faculty</option>
                         <option value="admin">Admin</option>
                       </select>
                     </td>

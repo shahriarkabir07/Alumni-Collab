@@ -1,5 +1,6 @@
 import React from 'react';
-import { GraduationCap, Mail, Phone, MapPin, Heart, Github, Linkedin, Twitter } from 'lucide-react';
+import { Mail, Phone, MapPin, Heart, Github, Linkedin, Twitter } from 'lucide-react';
+import { AlumniCollabLogo } from './AlumniCollabLogo';
 
 interface FooterProps {
   onNavigate: (view: string) => void;
@@ -13,12 +14,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Col 1: Brand & Bio */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md">
-                <GraduationCap className="w-5 h-5" />
-              </div>
-              <span className="text-xl font-bold tracking-tight text-white">
-                Alumni<span className="text-indigo-400">Collab</span>
-              </span>
+              <AlumniCollabLogo size="md" textClassName="text-white" />
             </div>
             <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
               The official university collaboration bridge connecting alumni, current undergraduate students, and faculty for mentorship, career opportunities, research events, and lifelong networking.

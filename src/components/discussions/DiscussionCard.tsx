@@ -14,6 +14,7 @@ import { DiscussionPostItem, DiscussionComment } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 import { api } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
+import { UserAvatar } from '../common/UserAvatar';
 
 interface DiscussionCardProps {
   post: DiscussionPostItem;
@@ -121,10 +122,12 @@ export const DiscussionCard: React.FC<DiscussionCardProps> = ({
       {/* Header: Author info, Category badge & Delete */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
-          <img
+          <UserAvatar
             src={post.authorAvatar}
-            alt={post.authorName}
-            className="w-11 h-11 rounded-full object-cover border border-slate-200 dark:border-slate-700"
+            name={post.authorName}
+            role={post.authorRole}
+            size="md"
+            shape="circle"
           />
           <div>
             <div className="flex items-center gap-2">
@@ -253,10 +256,13 @@ export const DiscussionCard: React.FC<DiscussionCardProps> = ({
                     className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 flex items-start justify-between gap-3 text-xs"
                   >
                     <div className="flex items-start gap-2.5">
-                      <img
+                      <UserAvatar
                         src={c.authorAvatar}
-                        alt=""
-                        className="w-7 h-7 rounded-full object-cover mt-0.5 border border-slate-200 dark:border-slate-700"
+                        name={c.authorName}
+                        role={c.authorRole}
+                        size="xs"
+                        shape="circle"
+                        className="mt-0.5"
                       />
                       <div className="space-y-0.5">
                         <div className="flex items-center gap-1.5">

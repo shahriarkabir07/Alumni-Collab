@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useSocket } from '../../context/SocketContext';
+import { UserAvatar } from '../common/UserAvatar';
 
 interface ProfileViewModalProps {
   isOpen: boolean;
@@ -52,17 +53,15 @@ export const ProfileViewModal: React.FC<ProfileViewModalProps> = ({
         {/* Avatar and basic info */}
         <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 -mt-16 px-2">
           <div className="relative">
-            <img
-              src={profile?.avatar || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&h=300&fit=crop'}
-              alt={userToView.name}
-              className="w-24 h-24 rounded-3xl object-cover ring-4 ring-white dark:ring-slate-900 shadow-xl"
+            <UserAvatar
+              src={profile?.avatar}
+              name={userToView.name}
+              role={userToView.role}
+              size="2xl"
+              shape="rounded"
+              isOnline={isOnline}
+              className="ring-4 ring-white dark:ring-slate-900 shadow-xl"
             />
-            {isOnline && (
-              <span
-                title="Online Now"
-                className="absolute bottom-1 right-1 w-4 h-4 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-slate-900"
-              />
-            )}
           </div>
 
           <div className="flex items-center gap-2 pt-2">
